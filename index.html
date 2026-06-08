@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tapaforats - Project IMK</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Premium & Ikon -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- IDENTITAS MAHASISWA -->
+    <div class="student-info-tab">
+        <p><strong>NAMA:</strong> ZALFA ZAHIYA MARWA &nbsp;|&nbsp; <strong>NIM:</strong> 24220176 &nbsp;|&nbsp; <strong>KELAS:</strong> SI-4H &nbsp;|&nbsp; <strong>MATKUL:</strong> INTERAKSI MANUSIA DAN KOMPUTER|&nbsp; <strong>DOSEN PENGAMPUH:</strong>DEWI MAHARANI M,KOM</p>
+    </div>
+
+    <!-- BINGKAI WEB UTAMA -->
+    <div class="web-window">
+        
+        <!-- TOP UTILITY BAR -->
+        <div class="utility-top-bar">
+            <div class="util-left">
+                <button class="icon-action-btn" onclick="toggleUtil('bookmark')" title="Save Bookmark">
+                    <i class="fa-regular fa-bookmark" id="icon-bookmark"></i>
+                </button>
+                <button class="icon-action-btn" onclick="toggleUtil('heart')" title="Add to Favorites" style="margin-left: 12px;">
+                    <i class="fa-regular fa-heart" id="icon-heart"></i>
+                </button>
+            </div>
+            <div class="util-right">
+                <span class="lang-option active" onclick="alert('Idioma cambiado a Español')">Indonesia</span>
+                <span class="lang-divider">|</span>
+                <span class="lang-option" onclick="alert('Language changed to English')">English</span>
+            </div>
+        </div>
+
+        <!-- BRAND LOGO CENTER -->
+        <div class="brand-logo-container">
+            <div class="brand-avatar">
+                <i class="fa-regular fa-face-smile-wink"></i>
+            </div>
+            <h1 class="brand-logo-text">tapaforats</h1>
+        </div>
+
+        <!-- NAVIGATION MENU BAR -->
+        <nav class="main-navbar">
+            <div class="nav-item active" id="tab-home" onclick="switchTab('home')">Home</div>
+            <div class="nav-item" id="tab-sizes" onclick="switchTab('sizes')">Sizes and prices</div>
+            <div class="nav-item" id="tab-faq" onclick="switchTab('faq')">FAQ</div>
+            <div class="nav-item" id="tab-search" onclick="switchTab('search')">
+                <i class="fa-solid fa-magnifying-glass"></i> Search
+            </div>
+            <!-- MENU PROFIL SEJAJAR DI NAVBAR -->
+            <div class="user-profile-nav" onclick="alert('Membuka Profil Zalfa Zahiya Marwa')">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&auto=format&fit=crop" alt="User Avatar">
+                <span>Zalfa</span>
+            </div>
+        </nav>
+
+        <!-- MAIN DYNAMIC CONTENT BOX -->
+        <main class="content-body">
+            
+            <!-- ====== TAB 1: HOME ====== -->
+            <div id="view-home" class="tab-view active">
+                <div class="hero-layout">
+                    
+                    <!-- Kiri: Frame Color & Picture Location -->
+                    <div class="hero-sidebar-left">
+                        <div class="settings-block">
+                            <label class="block-label">Frame Colour</label>
+                            <div class="color-palette">
+                                <div class="color-node active" style="background: #111111;" onclick="changeFrame('#111111', this)"></div>
+                                <div class="color-node" style="background: #ffffff; border: 2px solid #ccc;" onclick="changeFrame('#ffffff', this)"></div>
+                                <div class="color-node" style="background: #90a4ae;" onclick="changeFrame('#90a4ae', this)"></div>
+                                <div class="color-node" style="background: #b0bec5;" onclick="changeFrame('#b0bec5', this)"></div>
+                                <div class="color-node" style="background: #8d6e63;" onclick="changeFrame('#8d6e63', this)"></div>
+                            </div>
+                        </div>
+
+                        <div class="settings-block" style="margin-top: 30px;">
+                            <label class="block-label"><i class="fa-solid fa-check"></i> Picture location</label>
+                            <div class="map-preview-frame" onclick="toggleMapType()">
+                                <img id="map-img" src="https://api.mapbox.com/styles/v1/mapbox/streets-v11/static/102.5,0.5,11,0/150x150?access_token=pk.eyJ1IjoibWFwYm94IiwiYSI6ImNpejY4NXVycTAwY3AyeW91YW00MWNtN3gifQ.9idNbe3Wf08vS6Y9vW9YHA" alt="Peta Lokasi">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tengah: Main Showcase & Dots Slider -->
+                    <div class="hero-display-center">
+                        <div class="art-frame-container" id="art-frame" style="border-color: #111111;">
+                            <span class="ribbon-tag">New</span>
+                            <img id="showcase-img" src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?q=80&w=500&auto=format&fit=crop" alt="Main Artwork">
+                        </div>
+                        <div class="slider-dots-indicator">
+                            <span class="dot-node active" id="dot-1" onclick="changeSlide(1)"></span>
+                            <span class="dot-node" id="dot-2" onclick="changeSlide(2)"></span>
+                            <span class="dot-node" id="dot-3" onclick="changeSlide(3)"></span>
+                        </div>
+                    </div>
+
+                    <!-- Kanan: Description & CTA Buttons -->
+                    <div class="hero-details-right">
+                        <h2 class="art-title" id="art-title">Paisaje de Montaña (30 x 30)</h2>
+                        <p class="art-description" id="art-desc">
+                            Ilustración minimalista de montañas elegantes y modernas ideal para decoración de interiores.
+                        </p>
+                        
+                        <div class="cta-action-group">
+                            <button class="btn-cta btn-primary-blue" onclick="alert('Produk dimasukkan ke keranjang belanja!')">Buy this!</button>
+                            <button class="btn-cta btn-secondary-peach" onclick="window.open('https://www.etsy.com', '_blank')">buy in dawanda</button>
+                        </div>
+
+                        <div class="social-share-section">
+                            <span class="share-text">Share this!</span>
+                            <div class="share-links">
+                                <i class="fa-regular fa-envelope" onclick="alert('Share via Email')"></i>
+                                <i class="fa-brands fa-facebook-f" onclick="alert('Share via Facebook')"></i>
+                                <i class="fa-brands fa-twitter" onclick="alert('Share via Twitter')"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- SECTIONS GRID -->
+                <div class="sections-outer-wrapper">
+                    <div class="outer-badge">Sections <i class="fa-regular fa-heart"></i></div>
+                    <div class="sections-triple-grid">
+                        
+                        <div class="section-box-item" onclick="alert('Membuka Seccion 1')">
+                            <div class="section-circle-frame">
+                                <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=300&auto=format&fit=crop" alt="Golden Abstract Art">
+                                <span class="inner-title-badge">Seccion 1</span>
+                            </div>
+                            <p class="box-subtext">Section description</p>
+                        </div>
+                        
+                        <div class="section-box-item" onclick="alert('Membuka Seccion 2')">
+                            <div class="section-circle-frame">
+                                <img src="https://images.unsplash.com/photo-1549490349-8643362247b5?q=80&w=200&auto=format&fit=crop" alt="Seccion 2 Art">
+                                <span class="inner-title-badge">Seccion 2</span>
+                            </div>
+                            <p class="box-subtext">Section description</p>
+                        </div>
+                        
+                        <div class="section-box-item" onclick="alert('Membuka Seccion 3')">
+                            <div class="section-circle-frame">
+                                <img src="https://images.unsplash.com/photo-1533158326339-7f3cf2404354?q=80&w=200&auto=format&fit=crop" alt="Seccion 3 Art">
+                                <span class="inner-title-badge">Seccion 3</span>
+                            </div>
+                            <p class="box-subtext">Section description</p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- RECENT / POPULAR GRID -->
+                <div class="tabs-feed-container">
+                    <div class="feed-header-tabs">
+                        <span class="feed-tab active" id="tab-feed-recent" onclick="toggleFeed('recent')">Recent</span>
+                        <span class="feed-tab" id="tab-feed-popular" onclick="toggleFeed('popular')">Popular</span>
+                    </div>
+                    <div class="feed-items-grid" id="feed-grid-box"></div>
+                </div>
+            </div>
+
+            <!-- ====== TAB 2: SIZES ====== -->
+            <div id="view-sizes" class="tab-view">
+                <div class="inner-page-card">
+                    <h3 class="inner-page-heading">Sizes and Prices Architecture</h3>
+                    <table class="premium-table">
+                        <thead>
+                            <tr>
+                                <th>Kategori Bingkai</th>
+                                <th>Dimensi Produk</th>
+                                <th>Harga Pembuatan</th>
+                                <th>Ketersediaan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Small Format</strong></td><td>15 x 15 cm</td><td>Rp 45.000</td><td><span class="status-ready">Ready Stock</span></td></tr>
+                            <tr><td><strong>Medium Format</strong></td><td>30 x 30 cm</td><td>Rp 95.000</td><td><span class="status-ready">Ready Stock</span></td></tr>
+                            <tr><td><strong>Premium Large</strong></td><td>60 x 60 cm</td><td>Rp 185.000</td><td><span class="status-po">Pre-Order</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ====== TAB 3: FAQ ====== -->
+            <div id="view-faq" class="tab-view">
+                <div class="inner-page-card">
+                    <h3 class="inner-page-heading">Frequently Asked Questions</h3>
+                    <div class="faq-accordion-box">
+                        <div class="faq-node" onclick="this.classList.toggle('open')">
+                            <div class="faq-head">Apakah warna bingkai bisa disesuaikan? <i class="fa-solid fa-chevron-down"></i></div>
+                            <div class="faq-body">Tentu saja. Anda dapat memilih langsung dari 5 palet warna interaktif yang tersedia di beranda website kami secara real-time.</div>
+                        </div>
+                        <div class="faq-node" onclick="this.classList.toggle('open')">
+                            <div class="faq-head">Berapa lama estimasi pengiriman pesanan? <i class="fa-solid fa-chevron-down"></i></div>
+                            <div class="faq-body">Proses produksi karya seni Tapaforats memakan waktu 1-2 hari kerja sebelum diserahkan ke pihak ekspedisi logistik terpercaya.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ====== TAB 4: SEARCH ====== -->
+            <div id="view-search" class="tab-view">
+                <div class="inner-page-card" style="text-align: center;">
+                    <h3 class="inner-page-heading">Search Engine Prototype</h3>
+                    <div class="search-input-wrapper">
+                        <input type="text" id="query-input" placeholder="Cari poster minimalis (contoh: Mar, Follaje)...">
+                        <button onclick="executeSearch()"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    </div>
+                    <div id="search-result-render" class="search-output">
+                        <p style="color: #888;">Silakan ketik kata kunci untuk menguji fungsionalitas pencarian antarmuka.</p>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- FOOTER BRANDING BANNER -->
+        <footer class="web-footer">
+            <h4 class="footer-hero-text">Decoración personalizada para el hogar</h4>
+            <div class="footer-newsletter">
+                <input type="email" placeholder="Subscribe to newsletter...">
+                <button onclick="alert('Terima kasih sudah subscribe!')">Join</button>
+            </div>
+            
+            <div class="footer-social-channels">
+                <div class="social-channel-item" onclick="alert('Membuka Instagram @zalfazahiyamrw')">
+                    <i class="fa-brands fa-instagram"></i>
+                    <span>@zalfazahiyamrw</span>
+                </div>
+                <div class="social-channel-item" onclick="alert('Membuka Facebook Zalfa Zahiya Marwa')">
+                    <i class="fa-brands fa-facebook"></i>
+                    <span>Zalfa Zahiya Marwa</span>
+                </div>
+                <div class="social-channel-item" onclick="alert('Membuka Twitter')">
+                    <i class="fa-brands fa-twitter"></i>
+                </div>
+                <div class="social-channel-item" onclick="alert('Membuka Pinterest')">
+                    <i class="fa-brands fa-pinterest"></i>
+                </div>
+            </div>
+
+            <div class="footer-license-tag">
+                This site and its design assets are licensed under <strong>Creative Commons</strong>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- WIDGET CHATBOT INTERAKTIF (POJOK KANAN BAWAH) -->
+    <div class="chatbot-container">
+        <div class="chatbot-bubble" onclick="toggleChatbot()">
+            <i class="fa-solid fa-comments"></i>
+        </div>
+        <div class="chatbot-box" id="chat-box">
+            <div class="chat-header">
+                <h4><i class="fa-solid fa-robot"></i> Tapaforats Bot</h4>
+                <span class="close-btn" onclick="toggleChatbot()">&times;</span>
+            </div>
+            <div class="chat-body" id="chat-body">
+                <div class="message bot-msg">Halo Zalfa! Ada yang bisa dibantu tentang dekorasi seni Tapaforats? 😊</div>
+            </div>
+            <div class="chat-footer">
+                <input type="text" id="chat-input" placeholder="Ketik pesan..." onkeypress="handleChatKeyPress(event)">
+                <button onclick="sendChatMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
